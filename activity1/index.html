@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Static App — Logo Left, Photo Center</title>
+  <link rel="stylesheet" href="kaloy.css">
+</head>
+<body>
+  <!--
+    Static demo app: logo on the left, photo centered.
+    - Use the file pickers to replace the logo and photo locally (no upload).
+  -->
+  <div class="page">
+    <header>
+      <div class="logo-wrap">
+        <img id="logoImg" class="logo" src="images/logo.svg" alt="Logo">
+        <div>
+          <div class="brand">Western Institute of Technology</div>
+          <div class="small-note">Lapaz, Iloilo City</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <label class="btn">
+          Choose logo
+          <input id="logoInput" type="file" accept="image/*" style="display:none">
+        </label>
+        <label class="btn">
+          Choose photo
+          <input id="photoInput" type="file" accept="image/*" style="display:none">
+        </label>
+      </div>
+    </header>
+
+    <main>
+      <div class="photo-card">
+        <img id="photoImg" class="photo" src="images/photo.svg" alt="Centered photo">
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">PRISAA 2025</footer>
+
+  <script>
+    // Preview chosen logo/photo locally (client-side only)
+    const logoInput = document.getElementById('logoInput');
+    const photoInput = document.getElementById('photoInput');
+    const logoImg = document.getElementById('logoImg');
+    const photoImg = document.getElementById('photoImg');
+
+    function handleFileInput(input, imgEl){
+      input.addEventListener('change', () => {
+        const file = input.files && input.files[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        imgEl.src = url;
+      });
+    }
+
+    handleFileInput(logoInput, logoImg);
+    handleFileInput(photoInput, photoImg);
+  </script>
+</body>
+</html>
